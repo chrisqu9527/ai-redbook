@@ -1,283 +1,584 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import BeforeAfterSlider from './BeforeAfterSlider.vue'
 
-// 动态图片路径映射：以后把真实成品图放入 docs/public/images/ 对应文件名即自动替换，未放入时平滑展示内置高颜值成品样图
-const workSrc: Record<string, string> = {
-  card: '/images/work-card.jpg',
-  poster: '/images/work-poster.jpg',
-  video: '/images/work-video.jpg',
-  story: '/images/work-story.jpg',
-  author: '/images/cshu-work.jpg'
-}
-
-const imgLoaded = ref<Record<string, boolean>>({
-  card: true,
-  poster: true,
-  video: true,
-  story: true,
-  author: true
-})
-
-const markMissing = (key: string) => {
-  imgLoaded.value[key] = false
-}
-
-// 底部微信二维码
+// 底部微信二维码（带兜底占位图）
 const qrSrc = ref('/images/wechat-qr.jpg')
 const onQrError = () => {
   if (qrSrc.value !== '/images/wechat-qr-placeholder.svg') {
     qrSrc.value = '/images/wechat-qr-placeholder.svg'
   }
 }
+
+// 4 张全部真实可点击的成品展示卡片
+const showcaseWorks = [
+  {
+    tag: '第 1 课',
+    title: '不像 AI 的真人实拍照',
+    desc: '彻底去掉假塑料脸，像手机随手抓拍',
+    img: '/images/visual/p1_good_candid.jpg',
+    link: '/02-visual/01-remove-ai-plastic'
+  },
+  {
+    tag: '第 2 课',
+    title: '听懂人话的表情与角度',
+    desc: '讲个小故事，让 AI 精准画出微表情',
+    img: '/images/visual/p2_good_naixiong.jpg',
+    link: '/02-visual/02-expression-and-camera'
+  },
+  {
+    tag: '第 3 课',
+    title: '画风统一的系列插画套图',
+    desc: '一套填空骨架，批量出图不跑偏',
+    img: '/images/visual/p3_series_libai.jpg',
+    link: '/02-visual/03-series-skeleton'
+  },
+  {
+    tag: '第 4 课',
+    title: '拆出光影与配色举一反三',
+    desc: '告别死抄提示词，换个主题照样高级',
+    img: '/images/visual/p4_migrated_street.jpg',
+    link: '/02-visual/04-visual-gene-assets'
+  }
+]
+
+// 4 大按需快捷入口门牌
+const quickPaths = [
+  {
+    icon: '🎨',
+    badge: '零基础推荐',
+    title: '系统学 AI 画图（第 1–4 课）',
+    desc: '从去掉塑料假人感，到批量出风格统一的套图，每一步都能直接照抄。',
+    link: '/02-visual/01-remove-ai-plastic',
+    cta: '去学基础课 →'
+  },
+  {
+    icon: '🧱',
+    badge: '在线工具',
+    title: '不想背词？打开拼词工坊',
+    desc: '像搭积木一样点选主体、场景、光线和质感，点一下就能直接复制去画图。',
+    link: '/prompt-builder',
+    cta: '立刻在线拼词 →'
+  },
+  {
+    icon: '⚡',
+    badge: '高频更新',
+    title: 'AI 每日妙用',
+    desc: '每天 1 个上班、生活里立马用得上的小妙招，几分钟省下两小时。',
+    link: '/daily',
+    cta: '看看今天妙招 →'
+  },
+  {
+    icon: '🚀',
+    badge: '持续连载',
+    title: '自媒体涨粉与不露脸短视频',
+    desc: '第 5 课已上线，更多低成本 AI 动画与起号实操正随公众号同步更新。',
+    link: '/02-visual/05-cold-start-growth',
+    cta: '看冷启动实战 →'
+  }
+]
 </script>
 
 <template>
-  <div class="simple-home">
-    <!-- 1. 极简首屏：只做一件事，让人点进第一课 -->
-    <section class="hero-block">
-      <h1 class="hero-title">不会写代码，也能用 AI 做出好东西</h1>
-      <p class="hero-subtitle">跟着做，20 分钟做出你的第一个作品</p>
-      <div class="hero-action">
-        <a href="/02-visual/01-remove-ai-plastic" class="primary-cta-btn">开始第一课 →</a>
-      </div>
-    </section>
+  <div class="redbook-home">
+    <!-- 1. 杂志书卷质感首屏：左侧大白话承诺 + 右侧直接可拖动的前后对比滑块 -->
+    <section class="hero-surface">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="pill-dot" />
+            <span>免费开源 · 随公众号「AI博物志」持续更新</span>
+          </div>
 
-    <!-- 2. 直接亮成品：小白只关心“我能做出什么” -->
-    <section class="section-block">
-      <h2 class="section-heading">你会做出这些</h2>
-      <div class="works-grid">
-        <!-- 成品 1：零 AI 味手机抓拍真人照 -->
-        <a href="/02-visual/01-remove-ai-plastic" class="work-card">
-          <div class="work-preview preview-card">
-            <img
-              src="/images/visual/p1_good_candid.jpg"
-              alt="去 AI 味手机抓拍真人照成品图"
-              class="real-work-img"
-            />
-          </div>
-          <div class="work-caption">
-            <strong>不像 AI 的真人实拍照</strong>
-            <span>第 1 课就能做出 · 彻底去掉塑料假人感</span>
-          </div>
-        </a>
+          <h1 class="hero-title">
+            不会写代码，<br />
+            也能用 AI <span class="title-accent">做出好东西</span>
+          </h1>
 
-        <!-- 成品 2：风格统一的系列视觉套图 -->
-        <a href="/02-visual/03-series-skeleton" class="work-card">
-          <div class="work-preview preview-poster">
-            <img
-              src="/images/visual/p3_series_libai.jpg"
-              alt="AI 系列视觉插画成品图"
-              class="real-work-img"
-            />
-          </div>
-          <div class="work-caption">
-            <strong>风格统一的系列插画套图</strong>
-            <span>第 3 课填空骨架法 · 附可直接复制提示词</span>
-          </div>
-        </a>
+          <p class="hero-desc">
+            不讲听不懂的英文黑话，只写普通人照着抄就能出活的实在步骤。跟着练，20 分钟做出第一件拿得出手的作品。
+          </p>
 
-        <!-- 成品 3：一条短视频 -->
-        <div class="work-card is-static">
-          <div class="work-preview preview-video">
-            <img
-              v-if="imgLoaded.video"
-              :src="workSrc.video"
-              alt="一条短视频成品图"
-              class="real-work-img"
-              @error="markMissing('video')"
-            />
-            <div v-else class="mock-video">
-              <div class="mock-play">▶</div>
-              <div class="mock-subtitle">“其实苏轼被贬黄州那年，差点连饭都吃不上……”</div>
-              <div class="mock-bar"><span /></div>
+          <div class="hero-actions">
+            <a href="/02-visual/01-remove-ai-plastic" class="btn-primary">
+              从第 1 课开始 →
+            </a>
+            <a href="/prompt-builder" class="btn-secondary">
+              免费玩拼词工坊
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span>✓ 全站免费阅读</span>
+            <span>✓ 零代码门槛</span>
+            <span>✓ 每课附实测对比与模板</span>
+          </div>
+        </div>
+
+        <!-- 首屏王牌互动区：进站 3 秒就能亲手滑动感受差别 -->
+        <div class="hero-interactive">
+          <div class="demo-frame">
+            <div class="demo-bar">
+              <span class="demo-badge">👆 左右拖动滑块试试</span>
+              <span class="demo-sub">第 1 课真实效果对比</span>
+            </div>
+            <div class="demo-slider-wrap">
+              <BeforeAfterSlider
+                before-src="/images/visual/p1_bad_plastic.jpg"
+                after-src="/images/visual/p1_good_candid.jpg"
+                before-label="常规写法（假塑料感）"
+                after-label="改词后（手机实拍感）"
+                caption="只改了 3 句大白话，人物质感立刻脱胎换骨"
+                :initial-percent="48"
+              />
             </div>
           </div>
-          <div class="work-caption">
-            <strong>一条短视频</strong>
-            <span>配画面 + 真人感配音 · 手机就能发</span>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-container">
+      <!-- 2. 真实成品画廊：全部高清真图、全部可点击直达 -->
+      <section class="section-block">
+        <div class="section-header">
+          <span class="section-eyebrow">眼见为实</span>
+          <h2 class="section-heading">照着红宝书，你能直接做出这些</h2>
+          <p class="section-lead">点进任意一张成品图，就能看到完整的大白话步骤和可以直接复制的提示词。</p>
         </div>
 
-        <!-- 成品 4：一个一分钟历史小故事 -->
-        <div class="work-card is-static">
-          <div class="work-preview preview-story">
-            <img
-              v-if="imgLoaded.story"
-              :src="workSrc.story"
-              alt="一个一分钟历史小故事成品图"
-              class="real-work-img"
-              @error="markMissing('story')"
-            />
-            <div v-else class="mock-story">
-              <div class="mock-story-head">一分钟读懂 · 《将进酒》</div>
-              <p>很多人以为李白写这首诗时正春风得意，其实那天他刚被赶出长安，身上连酒钱都是朋友凑的……</p>
-              <div class="mock-story-meta">60 秒图文 / 口播成品</div>
+        <div class="works-grid">
+          <a
+            v-for="item in showcaseWorks"
+            :key="item.link"
+            :href="item.link"
+            class="work-card"
+          >
+            <div class="work-media">
+              <img :src="item.img" :alt="item.title" loading="lazy" />
+              <span class="work-tag">{{ item.tag }}</span>
+            </div>
+            <div class="work-body">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.desc }}</p>
+              <span class="work-go">查看做法 →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. 按需快捷门牌：2 秒找到自己今天想干的事 -->
+      <section class="section-block">
+        <div class="section-header">
+          <span class="section-eyebrow">快速导航</span>
+          <h2 class="section-heading">今天你想先解决什么？</h2>
+          <p class="section-lead">不用从头死啃，挑你眼下最用得上的那扇门直接进。</p>
+        </div>
+
+        <div class="paths-grid">
+          <a
+            v-for="path in quickPaths"
+            :key="path.link"
+            :href="path.link"
+            class="path-card"
+          >
+            <div class="path-top">
+              <span class="path-icon">{{ path.icon }}</span>
+              <span class="path-badge">{{ path.badge }}</span>
+            </div>
+            <h3>{{ path.title }}</h3>
+            <p>{{ path.desc }}</p>
+            <span class="path-cta">{{ path.cta }}</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. 我是 C 叔：真人头像 + 实在战绩 -->
+      <section class="section-block">
+        <div class="author-card">
+          <div class="author-left">
+            <div class="author-head">
+              <img src="/images/cshu-avatar.jpg" alt="C叔漫画头像" class="author-avatar" />
+              <div>
+                <span class="author-label">红宝书作者</span>
+                <h2>我是 C 叔</h2>
+              </div>
+            </div>
+            <p class="author-bio">
+              理科生出身，但不会写代码。平时跨界聊历史，在中信出版社出版过《别长安》。过去一年多，我没雇全职员工，靠 AI 一个人同时运营 6 个平台，把踩过的坑和亲测管用的土办法，全部整理进了这本免费小册子。
+            </p>
+            <a href="/01-start/" class="author-link">看我的完整自述与初心 →</a>
+          </div>
+
+          <div class="author-right">
+            <div class="stats-grid">
+              <div class="stat-box">
+                <strong>45万+</strong>
+                <span>全网累计读者</span>
+              </div>
+              <div class="stat-box">
+                <strong>6 个</strong>
+                <span>同步运营平台</span>
+              </div>
+              <div class="stat-box">
+                <strong>0 人</strong>
+                <span>全职雇佣员工</span>
+              </div>
+            </div>
+            <div class="platform-strip">
+              头条 17万 · B站 16万 · 抖音 7.3万 · 微博 3万 · 小红书 2.1万 · 公众号
             </div>
           </div>
-          <div class="work-caption">
-            <strong>一个一分钟历史小故事</strong>
-            <span>从查资料到成稿 · 一口人话不拗口</span>
+        </div>
+      </section>
+
+      <!-- 5. 底部读者通行证式公众号引导 -->
+      <section class="section-block bottom-cta-wrap">
+        <div class="pass-card">
+          <div class="pass-info">
+            <span class="pass-tag">读者更新通知</span>
+            <h2>新课上线第一时间提醒，还能把作业发我点评</h2>
+            <p class="pass-desc">
+              微信搜公众号 <strong>「AI博物志」</strong>，后台回复
+              <code class="keyword-pill">红宝书</code>
+              ，随时获取最新目录和配套模板。
+            </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 只要三步：打消门槛焦虑 -->
-    <section class="section-block steps-section">
-      <h2 class="section-heading">只要三步</h2>
-      <div class="steps-row">
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <h3>打开 DeepSeek</h3>
-          <p>免费，国内直接用，手机电脑都行</p>
-        </div>
-        <div class="step-arrow">→</div>
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <h3>复制我给你的一段话</h3>
-          <p>不用自己琢磨怎么问，照抄填上你的文字</p>
-        </div>
-        <div class="step-arrow">→</div>
-        <div class="step-item">
-          <div class="step-num">3</div>
-          <h3>拿到成品</h3>
-          <p>20 分钟内做出第一件能发出去的好东西</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 我是 C 叔：一段实在的真人介绍 + 成果图 -->
-    <section class="section-block">
-      <div class="author-box">
-        <div class="author-text">
-          <h2>我是 C 叔</h2>
-          <p>
-            理科生出身，但不会写代码。平时跨界聊历史，在中信出版社出版过一本书《别长安》。
-          </p>
-          <p>
-            过去一年多，我没雇员工，靠 AI 一个人同时做六个平台——<strong>今日头条 17 万、B站 16 万、抖音 7.3 万、微博 3 万、小红书 2.1 万</strong>，加上公众号「C叔聊历史」和「AI博物志」。
-          </p>
-          <p class="author-note">
-            这本免费小册子不讲技术术语，只写普通人照着抄就能出活的实在步骤。
-            <a href="/01-start/" class="author-more-link">看我的完整介绍 →</a>
-          </p>
-        </div>
-        <div class="author-visual">
-          <img
-            v-if="imgLoaded.author"
-            :src="workSrc.author"
-            alt="C叔的成品展示"
-            class="real-work-img"
-            @error="markMissing('author')"
-          />
-          <div v-else class="mock-author-card">
-            <div class="mock-author-book">📕 《别长安》· 中信出版社</div>
-            <div class="mock-author-stats">
-              <div><strong>45万+</strong><span>全网累计粉丝</span></div>
-              <div><strong>6个</strong><span>同步运营平台</span></div>
-              <div><strong>0人</strong><span>全职雇佣员工</span></div>
+          <div class="pass-qr">
+            <div class="qr-frame">
+              <img :src="qrSrc" alt="公众号 AI博物志 二维码" @error="onQrError" />
             </div>
-            <div class="mock-author-platforms">头条 · B站 · 抖音 · 微博 · 小红书 · 公众号</div>
+            <span>微信扫码关注 · 回复「红宝书」</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. 底部极简公众号引导 -->
-    <section class="section-block bottom-cta-section">
-      <div class="bottom-cta">
-        <div class="bottom-cta-text">
-          <p class="bottom-cta-q">想有人带着学？</p>
-          <p class="bottom-cta-a">
-            微信搜 <strong>「AI博物志」</strong>，回复 <code class="keyword-tag">红宝书</code>
-          </p>
-          <p class="bottom-cta-sub">新课上线第一时间通知，还可以把你做的第一张成品发后台给我看。</p>
-        </div>
-        <div class="bottom-cta-qr">
-          <img :src="qrSrc" alt="公众号 AI博物志 二维码" @error="onQrError" />
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.simple-home {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0 24px 56px 24px;
+.redbook-home {
+  width: 100%;
+  overflow-x: hidden;
+  padding-bottom: 64px;
 }
 
-/* 1. 首屏：极度克制，只聚焦一个主按钮 */
-.hero-block {
-  text-align: center;
-  padding: 72px 16px 56px 16px;
+/* ==================== 1. 首屏杂志书卷区 ==================== */
+.hero-surface {
+  position: relative;
+  padding: 52px 24px 56px 24px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 10%, rgba(201, 59, 43, 0.08), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 88% 20%, rgba(217, 119, 6, 0.07), transparent 65%),
+    radial-gradient(var(--vp-c-divider) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .hero-surface {
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 10%, rgba(239, 100, 82, 0.14), transparent 65%),
+    radial-gradient(ellipse 60% 55% at 88% 20%, rgba(245, 158, 11, 0.09), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border: 1px solid rgba(201, 59, 43, 0.22);
+  margin-bottom: 20px;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+  box-shadow: 0 0 0 3px rgba(201, 59, 43, 0.2);
 }
 
 .hero-title {
-  margin: 0 auto 18px auto;
-  font-size: 42px;
+  margin: 0 0 18px 0;
+  font-size: 44px;
   font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   color: var(--vp-c-text-1);
 }
 
-.hero-subtitle {
-  margin: 0 auto 36px auto;
-  font-size: 20px;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
+.title-accent {
+  background: linear-gradient(120deg, #c93b2b 10%, #e05a38 55%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.primary-cta-btn {
+.dark .title-accent {
+  background: linear-gradient(120deg, #ff7b6b 10%, #f59e0b 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  margin: 0 0 28px 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+  max-width: 500px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 40px;
-  font-size: 17px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: 16px;
   font-weight: 700;
   color: #ffffff !important;
-  background-color: #c93b2b;
-  border-radius: 999px;
   text-decoration: none !important;
+  background: linear-gradient(135deg, #c93b2b, #b02e20);
   box-shadow: 0 10px 24px rgba(201, 59, 43, 0.28);
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.primary-cta-btn:hover {
-  background-color: #b02e20;
+.btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(201, 59, 43, 0.36);
 }
 
-/* 通用分区 */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vp-c-text-1) !important;
+  text-decoration: none !important;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1) !important;
+  transform: translateY(-2px);
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--vp-c-text-2);
+}
+
+/* 右侧互动对比演示框 */
+.demo-frame {
+  border-radius: 18px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  padding: 12px 12px 6px 12px;
+}
+
+.dark .demo-frame {
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 10px 6px;
+  font-size: 12.5px;
+}
+
+.demo-badge {
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+.demo-sub {
+  color: var(--vp-c-text-2);
+}
+
+.demo-slider-wrap :deep(.ba-wrapper) {
+  margin: 0 !important;
+}
+
+/* ==================== 通用内容容器 ==================== */
+.home-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
 .section-block {
-  margin-top: 56px;
+  margin-top: 68px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
 .section-heading {
-  text-align: center;
-  font-size: 24px;
-  font-weight: 700;
-  margin: 0 0 28px 0 !important;
+  margin: 0 0 10px 0 !important;
   padding: 0 !important;
   border: none !important;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--vp-c-text-1);
 }
 
-/* 2. 成品展示网格 */
+.section-lead {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+/* ==================== 2. 真实成品画廊 ==================== */
 .works-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 .work-card {
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 14px 30px rgba(201, 59, 43, 0.12);
+}
+
+.work-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--vp-c-bg-mute);
+}
+
+.work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.work-card:hover .work-media img {
+  transform: scale(1.04);
+}
+
+.work-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(20, 20, 24, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.work-body {
+  padding: 16px 16px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.work-body h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  line-height: 1.4;
+}
+
+.work-body p {
+  margin: 0 0 14px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  flex: 1;
+}
+
+.work-go {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+/* ==================== 3. 四大场景门牌 ==================== */
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
+  border-radius: 16px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   text-decoration: none !important;
@@ -285,454 +586,318 @@ const onQrError = () => {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.work-card:not(.is-static):hover {
+.path-card:hover {
   transform: translateY(-3px);
   border-color: var(--vp-c-brand-1);
-  box-shadow: 0 10px 24px rgba(201, 59, 43, 0.1);
+  box-shadow: 0 12px 26px rgba(201, 59, 43, 0.1);
 }
 
-.work-preview {
-  height: 196px;
-  position: relative;
-  overflow: hidden;
+.path-top {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.real-work-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* 微缩成品样图 1：信息卡片 */
-.preview-card {
-  background: #f2efe9;
-}
-.mock-card {
-  width: 100%;
-  background: #fcfbf8;
-  border-radius: 10px;
-  padding: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  color: #222;
-  font-size: 11px;
-  line-height: 1.45;
-}
-.mock-card-tag {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 700;
-  color: #c93b2b;
-  margin-bottom: 4px;
-}
-.mock-card-title {
-  font-weight: 800;
-  font-size: 12px;
-  margin-bottom: 8px;
-  line-height: 1.3;
-}
-.mock-card-line {
-  font-size: 10px;
-  color: #555;
-  margin-bottom: 4px;
-}
-.mock-card-line span {
-  color: #c93b2b;
-  font-weight: 700;
-  margin-right: 4px;
-}
-.mock-card-quote {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px dashed #e2dcd3;
-  font-size: 10px;
-  font-weight: 600;
-  color: #8f2217;
-}
-
-/* 微缩成品样图 2：海报 */
-.preview-poster {
-  background: linear-gradient(145deg, #2b1a17 0%, #7c2319 60%, #b53a26 100%);
-}
-.mock-poster {
-  width: 100%;
-  height: 100%;
-  border: 1px solid rgba(253, 230, 184, 0.35);
-  border-radius: 8px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #fde6b8;
-  text-align: center;
-}
-.mock-poster-sub {
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  opacity: 0.85;
-}
-.mock-poster-big {
-  font-size: 26px;
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  color: #fff6e5;
-}
-.mock-poster-foot {
-  font-size: 10px;
-  opacity: 0.85;
-}
-
-/* 微缩成品样图 3：短视频 */
-.preview-video {
-  background: linear-gradient(160deg, #1b2230 0%, #2d3748 100%);
-}
-.mock-video {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 8px 8px 8px;
-  color: #fff;
-}
-.mock-play {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(201, 59, 43, 0.92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  padding-left: 3px;
-  margin-top: 16px;
-}
-.mock-subtitle {
-  font-size: 11px;
-  line-height: 1.45;
-  text-align: center;
-  background: rgba(0, 0, 0, 0.45);
-  padding: 6px 8px;
-  border-radius: 6px;
-  color: #fde68a;
-}
-.mock-bar {
-  width: 100%;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.mock-bar span {
-  display: block;
-  width: 62%;
-  height: 100%;
-  background: #ef6452;
-}
-
-/* 微缩成品样图 4：一分钟历史小故事 */
-.preview-story {
-  background: #f6f1e7;
-}
-.mock-story {
-  width: 100%;
-  height: 100%;
-  background: #fffdf9;
-  border-left: 3px solid #c93b2b;
-  border-radius: 6px;
-  padding: 12px;
-  color: #2c2420;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.mock-story-head {
-  font-size: 12px;
-  font-weight: 800;
-  color: #8f2217;
-}
-.mock-story p {
-  margin: 0 !important;
-  font-size: 11px;
-  line-height: 1.55;
-  color: #4a403a;
-}
-.mock-story-meta {
-  font-size: 10px;
-  color: #8c7b70;
-}
-
-.work-caption {
-  padding: 14px 14px 16px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.work-caption strong {
-  font-size: 15px;
-  color: var(--vp-c-text-1);
-}
-
-.work-caption span {
-  font-size: 12.5px;
-  color: var(--vp-c-text-2);
-  line-height: 1.45;
-}
-
-/* 3. 只要三步 */
-.steps-section {
-  padding: 32px 24px;
-  border-radius: 16px;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-}
-
-.steps-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.step-item {
-  flex: 1;
-  text-align: center;
-  padding: 0 8px;
-}
-
-.step-num {
-  width: 34px;
-  height: 34px;
-  margin: 0 auto 12px auto;
-  border-radius: 50%;
-  background: var(--vp-c-brand-1);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.step-item h3 {
-  margin: 0 0 6px 0 !important;
-  font-size: 16px !important;
-  font-weight: 700;
-  border: none !important;
-  padding: 0 !important;
-}
-
-.step-item p {
-  margin: 0 !important;
-  font-size: 13.5px;
-  color: var(--vp-c-text-2);
-  line-height: 1.6;
-}
-
-.step-arrow {
-  padding-top: 6px;
-  font-size: 20px;
-  color: var(--vp-c-text-3);
-  font-weight: 600;
-}
-
-/* 4. 我是 C 叔 */
-.author-box {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 28px 30px;
-  border-radius: 16px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-}
-
-.author-text {
-  flex: 1.25;
-}
-
-.author-text h2 {
-  margin: 0 0 12px 0 !important;
-  font-size: 22px !important;
-  font-weight: 800;
-  border: none !important;
-  padding: 0 !important;
-}
-
-.author-text p {
-  margin: 0 0 10px 0 !important;
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--vp-c-text-1);
-}
-
-.author-note {
-  color: var(--vp-c-text-2) !important;
-  margin-bottom: 0 !important;
-}
-
-.author-more-link {
-  margin-left: 8px;
-  font-weight: 600;
-  color: var(--vp-c-brand-1) !important;
-  text-decoration: none;
-}
-
-.author-more-link:hover {
-  text-decoration: underline;
-}
-
-.author-visual {
-  flex: 1;
-  min-width: 260px;
-}
-
-.mock-author-card {
-  padding: 20px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #fff9f5 0%, #f9efe6 100%);
-  border: 1px solid rgba(201, 59, 43, 0.2);
-  color: #2b1f1a;
-}
-
-.dark .mock-author-card {
-  background: linear-gradient(135deg, rgba(201, 59, 43, 0.14) 0%, rgba(217, 119, 6, 0.08) 100%);
-  color: var(--vp-c-text-1);
-}
-
-.mock-author-book {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--vp-c-brand-1);
   margin-bottom: 14px;
 }
 
-.mock-author-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+.path-icon {
+  font-size: 28px;
+  line-height: 1;
 }
 
-.mock-author-stats div {
-  display: flex;
-  flex-direction: column;
-}
-
-.mock-author-stats strong {
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.mock-author-stats span {
-  font-size: 11.5px;
-  opacity: 0.72;
-  margin-top: 2px;
-}
-
-.mock-author-platforms {
+.path-badge {
   font-size: 12px;
-  opacity: 0.75;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(201, 59, 43, 0.25);
-}
-
-/* 5. 底部公众号极简引导 */
-.bottom-cta-section {
-  margin-top: 44px;
-}
-
-.bottom-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px 30px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(201, 59, 43, 0.06) 0%, rgba(217, 119, 6, 0.04) 100%);
-  border: 1px solid rgba(201, 59, 43, 0.22);
-}
-
-.bottom-cta-q {
-  margin: 0 0 6px 0 !important;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--vp-c-brand-1);
-}
-
-.bottom-cta-a {
-  margin: 0 0 6px 0 !important;
-  font-size: 20px;
   font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.bottom-cta-sub {
-  margin: 0 !important;
-  font-size: 13.5px;
-  color: var(--vp-c-text-2);
-}
-
-.keyword-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
   color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
-  padding: 2px 10px;
-  border-radius: 6px;
+}
+
+.path-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.path-card p {
+  margin: 0 0 16px 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+  flex: 1;
+}
+
+.path-cta {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+/* ==================== 4. 作者区 ==================== */
+.author-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  padding: 32px 34px;
+  border-radius: 20px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.author-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.author-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--vp-c-brand-1);
+  flex-shrink: 0;
+}
+
+.author-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 2px;
+}
+
+.author-head h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 24px;
   font-weight: 800;
+  color: var(--vp-c-text-1);
 }
 
-.bottom-cta-qr img {
-  width: 112px;
-  height: 112px;
+.author-bio {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--vp-c-text-2);
+}
+
+.author-link {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1) !important;
+  text-decoration: none !important;
+}
+
+.author-link:hover {
+  text-decoration: underline !important;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: 14px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--vp-c-brand-1);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.stat-box span {
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+}
+
+.platform-strip {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+  padding: 10px 12px;
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: var(--vp-c-bg);
+  border: 1px dashed var(--vp-c-divider);
 }
 
-/* 移动端自适应 */
-@media (max-width: 860px) {
+/* ==================== 5. 底部读者通行证卡片 ==================== */
+.pass-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 38px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(201, 59, 43, 0.28);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(201, 59, 43, 0.09), transparent 55%),
+    var(--vp-c-bg-soft);
+}
+
+.pass-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.pass-info h2 {
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--vp-c-text-1);
+}
+
+.pass-desc {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.keyword-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 0 2px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.pass-qr {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.qr-frame {
+  width: 136px;
+  height: 136px;
+  padding: 8px;
+  margin: 0 auto 8px auto;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.pass-qr span {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+/* ==================== 移动端与平板响应式调优 ==================== */
+@media (max-width: 960px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions,
+  .hero-trust {
+    justify-content: center;
+  }
+
   .works-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .author-box {
-    flex-direction: column;
-    align-items: stretch;
+
+  .author-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
-@media (max-width: 600px) {
-  .hero-block {
-    padding: 48px 8px 36px 8px;
+@media (max-width: 640px) {
+  .hero-surface {
+    padding: 36px 16px 40px 16px;
   }
+
   .hero-title {
-    font-size: 28px;
+    font-size: 30px;
   }
-  .hero-subtitle {
-    font-size: 16px;
+
+  .hero-desc {
+    font-size: 15.5px;
   }
-  .works-grid {
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+
+  .home-container {
+    padding: 0 16px;
+  }
+
+  .section-block {
+    margin-top: 48px;
+  }
+
+  .section-heading {
+    font-size: 22px;
+  }
+
+  .works-grid,
+  .paths-grid {
     grid-template-columns: 1fr;
   }
-  .steps-row {
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
+
+  .author-card {
+    padding: 22px 18px;
   }
-  .step-arrow {
-    transform: rotate(90deg);
-    padding: 0;
-  }
-  .bottom-cta {
+
+  .pass-card {
     flex-direction: column;
     text-align: center;
+    padding: 26px 20px;
+    gap: 22px;
+  }
+
+  .pass-info h2 {
+    font-size: 20px;
   }
 }
 </style>
