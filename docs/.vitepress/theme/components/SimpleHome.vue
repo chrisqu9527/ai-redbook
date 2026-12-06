@@ -70,25 +70,18 @@ const onQrError = () => {
           </div>
         </a>
 
-        <!-- 成品 2：一张海报 -->
+        <!-- 成品 2：去 AI 味真人照 & 系列套图（待随公众号解锁） -->
         <div class="work-card is-static">
           <div class="work-preview preview-poster">
             <img
-              v-if="imgLoaded.poster"
-              :src="workSrc.poster"
-              alt="一张海报成品图"
+              src="/images/visual/p3_series_libai.jpg"
+              alt="AI 系列视觉插画成品图"
               class="real-work-img"
-              @error="markMissing('poster')"
             />
-            <div v-else class="mock-poster">
-              <div class="mock-poster-sub">周末读书分享会</div>
-              <div class="mock-poster-big">长安<br />三万里</div>
-              <div class="mock-poster-foot">本周六晚 20:00 · 线上直播</div>
-            </div>
           </div>
           <div class="work-caption">
-            <strong>一张海报</strong>
-            <span>中文大字不乱码 · 封面宣传图直接用</span>
+            <strong>去 AI 味真人照 & 系列套图</strong>
+            <span>随公众号连载同步解锁 · 敬请期待</span>
           </div>
         </div>
 

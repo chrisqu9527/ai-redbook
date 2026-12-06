@@ -32,15 +32,14 @@ export default defineConfig({
     logo: '/images/logo.svg',
     siteTitle: '普通人 AI 实战红宝书',
 
-    // 顶部导航极简，只留 3 项核心入口
+    // 顶部导航极简，只留核心入口
     nav: [
       { text: '开始学', link: '/01-start/01-first-project' },
       { text: '全部课程', link: '/courses' },
-      { text: '每日妙用', link: '/daily' },
-      { text: '工具表', link: '/museum/tools-map' }
+      { text: '每日妙用', link: '/daily' }
     ],
 
-    // 左侧目录：只放已完稿内容，课程名直说“做出什么”，进阶内容默认折叠
+    // 左侧目录：只放当前已随公众号同步上线的课程；进阶先预留，左侧工具表已隐藏
     sidebar: [
       {
         text: '基础课程',
@@ -48,21 +47,27 @@ export default defineConfig({
         items: [
           { text: '第 1 课：做一张信息卡片', link: '/01-start/01-first-project' },
           { text: '第 2 课：让 AI 听懂你的话', link: '/01-start/02-mindset-and-prompts' }
+          // 以下新课已存放在 docs/_drafts/pending-launch/，随公众号更新逐篇移出并取消注释即可秒上架：
+          // { text: '第 3 课：画一张不像 AI 的真人照', link: '/02-visual/01-remove-ai-plastic' },
+          // { text: '第 4 课：微表情与电影机位控制', link: '/02-visual/02-expression-and-camera' },
+          // { text: '第 5 课：批量出风格统一的套图', link: '/02-visual/03-series-skeleton' },
+          // { text: '第 6 课：拆美学零件与建素材库', link: '/02-visual/04-visual-gene-assets' }
         ]
       },
+      // 进阶板块先预留，暂不放内容，后续随公众号连载同步开放：
+      // {
+      //   text: '进阶（学完基础再看）',
+      //   collapsed: true,
+      //   items: [
+      //     { text: '进阶 1：我是怎么用 AI 找选题和查资料的', link: '/03-workflows/08-content-pipelines' },
+      //     { text: '进阶 2：发 AI 内容怎么涨第一批铁粉', link: '/03-workflows/09-cold-start-growth' }
+      //   ]
+      // },
       {
-        text: '进阶（学完基础再看）',
-        collapsed: true,
-        items: [
-          { text: '进阶 1：我是怎么用 AI 找选题和查资料的', link: '/03-workflows/08-content-pipelines' }
-        ]
-      },
-      {
-        text: '实用参考',
+        text: '关于',
         collapsed: false,
         items: [
           { text: 'AI 每日妙用', link: '/daily' },
-          { text: '工具表（国内免费好用）', link: '/museum/tools-map' },
           { text: '我是 C 叔', link: '/01-start/' }
         ]
       }
@@ -112,7 +117,7 @@ export default defineConfig({
 
     // 版本号与开源协议统一低调收进页脚，不在首页制造术语噪音
     footer: {
-      message: '当前版本 v2026.11 · 遵循 CC BY-NC-SA 4.0 开源协议免费阅读',
+      message: '当前版本 v2026.12 · 遵循 CC BY-NC-SA 4.0 开源协议免费阅读',
       copyright: 'Copyright © 2026 C叔 · AI博物志 · red.chrisqulab.com'
     }
   }
