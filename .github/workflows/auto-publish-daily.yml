@@ -1,0 +1,48 @@
+name: AI 每日妙用自动体检与合并上线
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ai-redbook-daily-publish
+  cancel-in-progress: false
+
+jobs:
+  verify-and-merge-daily:
+    # 仅自动处理由 Gemini 云主机提交的 daily/* 分支 PR
+    if: startsWith(github.head_ref, 'daily/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取 PR 合并预览代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js 环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 严格校验 data/hot/*.json 格式、字数与零破折号
+        run: node scripts/check-hot.mjs
+
+      - name: 全站 VitePress 构建验证（零死链零报错）
+        run: npm run build
+
+      - name: 体检通过：自动合并到 main（Cloudflare Pages 将自动刷新上线）
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge "$PR_NUMBER" --squash --delete-branch
