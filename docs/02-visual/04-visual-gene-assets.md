@@ -12,9 +12,13 @@
 
 不抄原图的主题，只把一张**油画灯塔的冷暖配色基因（深普鲁士蓝 + 琥珀橘红 + 奶油白 + 暗金反光）**拆出来，直接迁移到完全不同的**现代雨后东京小巷咖啡馆街拍**中：
 
-| 灵感原图（油画灯塔） | 配色基因迁移后（雨后东京街拍） |
-| :---: | :---: |
-| ![作为配色灵感源头的油画灯塔图](/images/visual/p4_source_palette.jpg) | ![配色基因迁移后的雨后东京小巷咖啡馆摄影](/images/visual/p4_migrated_street.jpg) |
+<BeforeAfterSlider
+  before-src="/images/visual/p4_source_palette.jpg"
+  after-src="/images/visual/p4_migrated_street.jpg"
+  before-label="灵感原图（油画灯塔）"
+  after-label="配色迁移后（雨后东京街拍）"
+  caption="左右拖动滑块：题材毫无关系、100%原创，但冷暖高级电影配色完整保留"
+/>
 
 两张图题材毫无关系、100% 原创，但一眼相通的高级电影氛围完整继承了下来。
 

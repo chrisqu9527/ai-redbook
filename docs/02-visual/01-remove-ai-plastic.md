@@ -12,9 +12,13 @@
 
 同样一个夜市人像场景，通过删掉“8K、绝美、完美皮肤”等夸赞词，主动加入**皮肤毛孔、暗光颗粒、手机抓拍视角**，直接拉出肉眼可见的真实感反差：
 
-| ❌ 常规写法（堆满“绝美、8K、完美皮肤”） | ✅ 本课写法（手机暗光抓拍 + 物理小瑕疵） |
-| :---: | :---: |
-| ![常规写法生成的塑料感AI人像](/images/visual/p1_bad_plastic.jpg) | ![去塑料感后的手机暗光抓拍实测图](/images/visual/p1_good_candid.jpg) |
+<BeforeAfterSlider
+  before-src="/images/visual/p1_bad_plastic.jpg"
+  after-src="/images/visual/p1_good_candid.jpg"
+  before-label="常规写法（堆满8K绝美）"
+  after-label="本课写法（手机暗光抓拍）"
+  caption="左右拖动中间圆柄，直观对比塑料假人感与自然手机实拍的差别"
+/>
 
 ---
 

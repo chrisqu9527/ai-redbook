@@ -12,9 +12,13 @@
 
 ### 对比一：微表情“奶凶”（五官硬拼 vs 情景说戏）
 
-| ❌ 五官硬拼（“嘟嘴+皱眉+生气”） | ✅ 情景说戏（“被男朋友偷拍烦了”） |
-| :---: | :---: |
-| ![机械堆砌五官词生成的生硬生气表情](/images/visual/p2_bad_angry.jpg) | ![加入情景叙事锚点后的奶凶微表情实测图](/images/visual/p2_good_naixiong.jpg) |
+<BeforeAfterSlider
+  before-src="/images/visual/p2_bad_angry.jpg"
+  after-src="/images/visual/p2_good_naixiong.jpg"
+  before-label="五官硬拼（真生气）"
+  after-label="情景说戏（奶凶撒娇）"
+  caption="左右拖动滑块：看一句“刚被男朋友偷拍烦了”如何把僵硬生气拉回奶凶神态"
+/>
 
 ### 对比二：告别平拍站桩（贴地 10cm + 18mm 超广角强仰拍）
 
