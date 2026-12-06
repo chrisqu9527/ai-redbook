@@ -70,8 +70,8 @@ const onQrError = () => {
           </div>
         </a>
 
-        <!-- 成品 2：去 AI 味真人照 & 系列套图（待随公众号解锁） -->
-        <div class="work-card is-static">
+        <!-- 成品 2：去 AI 味真人照 & 系列套图 -->
+        <a href="/02-visual/01-remove-ai-plastic" class="work-card">
           <div class="work-preview preview-poster">
             <img
               src="/images/visual/p3_series_libai.jpg"
@@ -81,9 +81,9 @@ const onQrError = () => {
           </div>
           <div class="work-caption">
             <strong>去 AI 味真人照 & 系列套图</strong>
-            <span>随公众号连载同步解锁 · 敬请期待</span>
+            <span>第 3–6 课实测直出 · 含可直接复制提示词</span>
           </div>
-        </div>
+        </a>
 
         <!-- 成品 3：一条短视频 -->
         <div class="work-card is-static">
