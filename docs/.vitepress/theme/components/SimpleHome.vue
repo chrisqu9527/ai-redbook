@@ -38,7 +38,7 @@ const onQrError = () => {
       <h1 class="hero-title">不会写代码，也能用 AI 做出好东西</h1>
       <p class="hero-subtitle">跟着做，20 分钟做出你的第一个作品</p>
       <div class="hero-action">
-        <a href="/01-start/01-first-project" class="primary-cta-btn">开始第一课 →</a>
+        <a href="/02-visual/01-remove-ai-plastic" class="primary-cta-btn">开始第一课 →</a>
       </div>
     </section>
 
@@ -46,32 +46,23 @@ const onQrError = () => {
     <section class="section-block">
       <h2 class="section-heading">你会做出这些</h2>
       <div class="works-grid">
-        <!-- 成品 1：一张信息卡片 -->
-        <a href="/01-start/01-first-project" class="work-card">
+        <!-- 成品 1：零 AI 味手机抓拍真人照 -->
+        <a href="/02-visual/01-remove-ai-plastic" class="work-card">
           <div class="work-preview preview-card">
             <img
-              v-if="imgLoaded.card"
-              :src="workSrc.card"
-              alt="一张信息卡片成品图"
+              src="/images/visual/p1_good_candid.jpg"
+              alt="去 AI 味手机抓拍真人照成品图"
               class="real-work-img"
-              @error="markMissing('card')"
             />
-            <div v-else class="mock-card">
-              <div class="mock-card-tag">AI 实战笔记</div>
-              <div class="mock-card-title">为什么你收藏了 100 篇教程还是不会用？</div>
-              <div class="mock-card-line"><span>01</span> 别光收藏网址，先挑 1 件每天都在干的事</div>
-              <div class="mock-card-line"><span>02</span> 别当成百度搜，把它当刚入职的新员工</div>
-              <div class="mock-card-quote">“先花 20 分钟做出第一个成品。”</div>
-            </div>
           </div>
           <div class="work-caption">
-            <strong>一张信息卡片</strong>
-            <span>第 1 课就能做出 · 可发朋友圈/小红书</span>
+            <strong>不像 AI 的真人实拍照</strong>
+            <span>第 1 课就能做出 · 彻底去掉塑料假人感</span>
           </div>
         </a>
 
-        <!-- 成品 2：去 AI 味真人照 & 系列套图 -->
-        <a href="/02-visual/01-remove-ai-plastic" class="work-card">
+        <!-- 成品 2：风格统一的系列视觉套图 -->
+        <a href="/02-visual/03-series-skeleton" class="work-card">
           <div class="work-preview preview-poster">
             <img
               src="/images/visual/p3_series_libai.jpg"
@@ -80,8 +71,8 @@ const onQrError = () => {
             />
           </div>
           <div class="work-caption">
-            <strong>去 AI 味真人照 & 系列套图</strong>
-            <span>第 3–6 课实测直出 · 含可直接复制提示词</span>
+            <strong>风格统一的系列插画套图</strong>
+            <span>第 3 课填空骨架法 · 附可直接复制提示词</span>
           </div>
         </a>
 

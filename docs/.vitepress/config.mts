@@ -34,24 +34,22 @@ export default defineConfig({
 
     // 顶部导航极简，只留核心入口
     nav: [
-      { text: '开始学', link: '/01-start/01-first-project' },
+      { text: '开始学', link: '/02-visual/01-remove-ai-plastic' },
       { text: '全部课程', link: '/courses' },
       { text: '每日妙用', link: '/daily' }
     ],
 
-    // 左侧目录：只放当前已随公众号同步上线的课程；进阶先预留，左侧工具表已隐藏
+    // 左侧目录：全部切换为全新第 1-5 课；进阶先预留，左侧工具表已隐藏
     sidebar: [
       {
         text: '基础课程',
         collapsed: false,
         items: [
-          { text: '第 1 课：做一张信息卡片', link: '/01-start/01-first-project' },
-          { text: '第 2 课：让 AI 听懂你的话', link: '/01-start/02-mindset-and-prompts' },
-          { text: '第 3 课：画一张不像 AI 的真人照', link: '/02-visual/01-remove-ai-plastic' },
-          { text: '第 4 课：微表情与电影机位控制', link: '/02-visual/02-expression-and-camera' },
-          { text: '第 5 课：批量出风格统一的套图', link: '/02-visual/03-series-skeleton' },
-          { text: '第 6 课：拆美学零件与建素材库', link: '/02-visual/04-visual-gene-assets' },
-          { text: '第 7 课：发 AI 内容怎么涨第一批铁粉', link: '/02-visual/05-cold-start-growth' }
+          { text: '第 1 课：画一张不像 AI 的真人照', link: '/02-visual/01-remove-ai-plastic' },
+          { text: '第 2 课：微表情与电影机位控制', link: '/02-visual/02-expression-and-camera' },
+          { text: '第 3 课：批量出风格统一的套图', link: '/02-visual/03-series-skeleton' },
+          { text: '第 4 课：拆美学零件与建素材库', link: '/02-visual/04-visual-gene-assets' },
+          { text: '第 5 课：发 AI 内容怎么涨第一批铁粉', link: '/02-visual/05-cold-start-growth' }
         ]
       },
       // 进阶板块先预留，暂不放内容，后续随公众号连载同步开放：
