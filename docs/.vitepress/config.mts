@@ -36,6 +36,7 @@ export default defineConfig({
     nav: [
       { text: '开始学', link: '/02-visual/01-remove-ai-plastic' },
       { text: '全部课程', link: '/courses' },
+      { text: '拼词工坊', link: '/prompt-builder' },
       { text: '每日妙用', link: '/daily' }
     ],
 
@@ -62,9 +63,10 @@ export default defineConfig({
       //   ]
       // },
       {
-        text: '关于',
+        text: '实战工具 & 关于',
         collapsed: false,
         items: [
+          { text: '积木式拼词工坊', link: '/prompt-builder' },
           { text: 'AI 每日妙用', link: '/daily' },
           { text: '我是 C 叔', link: '/01-start/' }
         ]
